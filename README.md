@@ -1,115 +1,49 @@
-# ADIDAS_Sales_Analysis
+# Adidas US sales: the $900 million that wasn't
 
-## Table of Content
+The sales file says $899.9 million. Price × units says $120.2 million. This project finds the error, corrects it and shows how it changes the answer.
 
-- Project Overview
-- Project Goal
-- Data Source
-- Tools Used
-- Data Cleaning and Preparation
-- Data Analysis
-- Findings / Results
-- Recommendations
-- Limitations
-- References
+![Dashboard](images/dashboard.png)
 
-## Project Overview
+> Practice project on a public dataset. Not official Adidas data.
 
-- This project involves analyzing Adidas US sales data to understand sales trends, identify key performance metrics, and generate insights for business decision-making. The objective is to transform raw sales data into actionable insights through interactive dashboards.
+**Interactive version:** download [`dashboard.html`](dashboard.html) and open it in a browser. Click any bar to filter.
 
-## Project Goal
+## What the data shows
 
-- To analyze Adidas sales performance across regions, products, and timeframes to:
+**The totals are wrong in 40% of rows.** In 3,886 of 9,648 rows, total sales is exactly ten times price × units. In every other row it matches.
 
-1. Identify top-performing products and regions.
+**The error changes the decision, not just the total.**
 
-2. Track revenue growth or decline.
+| Sales method | Share as supplied | Share corrected | Margin |
+|---|---|---|---|
+| Online | 27.5% | **37.4%** | 43.5% |
+| Outlet | 32.8% | 32.9% | 37.7% |
+| In-store | **39.6%** | 29.7% | 35.8% |
 
-3. Provide data-driven recommendations for increasing sales.
+Someone using the original file would back in-store. Online is actually the largest, and it has the best margin.
 
-## Data Source
-
-- File: Adidas US Sales Datasets.xlsx
-
-- Content: Includes fields such as Retailer, Region, Product, Units Sold, Sales, Profit, Date, and more.
-
-- Source Type: Excel-based structured dataset (manually or system-generated).
-
-## Tools Used
-
-- Power BI Desktop for dashboard creation and visual analysis.
-
-- Microsoft Excel for initial data storage.
-
-- DAX (Data Analysis Expressions) for calculated columns and measures.
-
-- Power Query for data cleaning and transformation.
-
-  
-## Data Cleaning and Preparation
-
-- Removed blank/null records.
-
-- Formatted date and numerical columns.
-
-- Standardized column names for clarity.
-
-- Created new calculated columns (e.g., Month, Year).
-
-- Ensured consistency in categorical fields (e.g., Region, Product Type).
- 
-## Data Analysis
-
-- Created KPIs for total sales, units sold, and profit.
-
-- Analyzed sales by:
-
-1. Region
-
-2. Product
-
-3. Retailer
-
-4. Time (Monthly/Yearly)
-
-- Used visualizations such as bar charts, line charts, and matrix tables.
-
-- Included trend indicators for revenue changes.
-
-
-## Findings / Results
-
-- Top-performing Region: [To be filled based on visual output, e.g., "West Coast"]
- 
-- Top Product: [e.g., "Ultraboost Shoes"]
-
-- Monthly Trend: [e.g., "Sales peak in Q4, drop in Q1"]
-
-- Profitability: [e.g., "Retailers like Foot Locker showed higher profit margins"]
+**2020 and 2021 can't be compared.** Sales look four times higher in 2021, but the file covers 9 states in 2020 and 46 in 2021.
 
 ## Recommendations
 
-- Focus marketing on high-performing regions and products.
+- Ask whoever owns the data which column is right before anyone uses it.
+- If price and units are right, look at growing online first, because it leads on both sales and margin.
+- Compare years only after the 2020 coverage gap is explained.
 
-- Increase inventory of top-selling items before peak seasons.
+## Limits
 
-- Offer targeted promotions in low-performing regions.
+- The correction assumes price and units are right and the total is wrong. The rows can't prove that by themselves. In-store rows already show more units than matching online rows, which makes missing units less likely.
+- Profit is recalculated with the margin given in the file.
 
-- Optimize pricing strategies to improve profit margins.
+## Files
 
+| Path | What it is |
+|---|---|
+| [`analysis.py`](analysis.py) | Checks, correction, analysis and dashboard |
+| [`data/`](data) | The file as supplied |
+| [`results/`](results) | Summary tables, corrected and as supplied |
+| [`old-power-bi/`](old-power-bi) | The first Power BI version. It uses the uncorrected totals |
 
-## Limitations
+Run it: `pip install -r requirements.txt`, then `python analysis.py`
 
-- Data limited to the US and does not include global sales.
-
-- Time period of data is fixed—may not represent current trends.
-
-- External factors (e.g., economic conditions, competitor activity) not considered.
-
-## References
-
-- Adidas US Sales Datasets.xlsx (internal source)
-
-- Power BI documentation: https://learn.microsoft.com/en-us/power-bi/
-
-- Microsoft Excel official site: https://support.microsoft.com/excel
+**Tools:** Python (pandas), HTML/JavaScript dashboard, Power BI (first version)
